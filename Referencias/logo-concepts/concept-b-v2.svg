@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>KeraOrbit — Concept B: Monograma K-Orbital</title>
+  <!-- Vertical stem (width 40) -->
+  <path fill="#000000" d="M 40 40 L 80 40 L 80 216 L 40 216 Z"/>
+  <!-- Upper 45-degree arm forming upper half of lightning K -->
+  <path fill="#000000" d="M 96 120 L 176 40 L 216 40 L 136 120 Z"/>
+  <!-- Lower 45-degree leg shifted right to create lightning step -->
+  <path fill="#000000" d="M 116 136 L 156 136 L 216 216 L 176 216 Z"/>
+  <!-- Orbital satellite dot -->
+  <circle fill="#000000" cx="198" cy="128" r="18"/>
+</svg>

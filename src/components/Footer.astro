@@ -1,0 +1,79 @@
+---
+import type { Dictionary } from '../types/i18n';
+import { getAlternatePath } from '../i18n';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const targetLocale = t.locale === 'en' ? 'es' : 'en';
+const alternateHref = getAlternatePath(Astro.url.pathname, targetLocale);
+const privacyHref = t.locale === 'es' ? '/es/privacidad' : '/privacy';
+const termsHref = t.locale === 'es' ? '/es/terminos' : '/terms';
+const homeHref = t.locale === 'es' ? '/es' : '/';
+---
+
+<footer class="border-t border-border/80 py-12 sm:py-16">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="sm:col-span-2">
+        <a href={homeHref} class="inline-flex items-center gap-3 text-base font-medium text-text">
+          <img
+            src="/brand/keraorbit-symbol-white.svg"
+            alt="KeraOrbit"
+            width="24"
+            height="24"
+            class="h-6 w-6 shrink-0"
+          />
+          <span class="font-display">KeraOrbit</span>
+        </a>
+        <p class="mt-3 max-w-sm text-sm text-text-soft">{t.footer.tagline}</p>
+        <p class="mt-4 text-sm text-text-muted">
+          {t.footer.contactLabel}:{' '}
+          <a href="mailto:hola@keraorbit.com" class="text-text-soft hover:text-text">
+            hola@keraorbit.com
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <p class="text-sm font-medium text-text">{t.footer.legalHeading}</p>
+        <ul class="mt-3 space-y-2.5 text-sm text-text-soft">
+          <li>
+            <a href={privacyHref} class="hover:text-text">{t.footer.privacyLabel}</a>
+          </li>
+          <li>
+            <a href={termsHref} class="hover:text-text">{t.footer.termsLabel}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-sm font-medium text-text">{t.footer.languageLabel}</p>
+        <div class="mt-3 flex items-center gap-3 text-sm">
+          <a
+            href={getAlternatePath(Astro.url.pathname, 'en')}
+            class={t.locale === 'en' ? 'font-medium text-accent' : 'text-text-soft hover:text-text'}
+          >
+            English
+          </a>
+          <span class="text-text-muted" aria-hidden="true">·</span>
+          <a
+            href={getAlternatePath(Astro.url.pathname, 'es')}
+            class={t.locale === 'es' ? 'font-medium text-accent' : 'text-text-soft hover:text-text'}
+          >
+            Español
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col justify-between gap-3 border-t border-border/70 pt-6 text-sm text-text-muted sm:flex-row sm:items-center">
+      <p>© 2026 {t.footer.copyright}</p>
+      <a href={alternateHref} class="hover:text-text-soft">
+        {targetLocale === 'es' ? 'Ver versión en español' : 'View English version'}
+      </a>
+    </div>
+  </div>
+</footer>

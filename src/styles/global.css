@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #06060a;
+  --color-surface: #0e0f14;
+  --color-surface-input: #0b0c11;
+  --color-border: #1f222d;
+  --color-border-strong: #2d3242;
+  --color-text: #f8fafc;
+  --color-text-soft: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-accent: #e2b778;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.field-control {
+  height: 52px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-input);
+  padding-inline: 16px;
+  font-size: 16px;
+  color: var(--color-text);
+  transition: border-color 180ms ease;
+}
+
+select.field-control {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: none;
+  line-height: 50px;
+  padding-block: 0;
+  padding-right: 44px;
+}
+
+.field-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+.field-control:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 0;
+  border-color: var(--color-accent);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--color-error);
+}
+
+.field-error {
+  display: none;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-error);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) ~ .field-error,
+.field-group[data-error='true'] .field-error {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

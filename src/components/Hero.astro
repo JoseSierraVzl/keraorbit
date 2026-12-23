@@ -1,0 +1,97 @@
+---
+import type { Dictionary } from '../types/i18n';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/[^\d]/g, '');
+const showWhatsappSecondary = t.locale === 'es' && whatsappNumber.length >= 7;
+const whatsappHref = showWhatsappSecondary
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t.hero.whatsappPrefill)}`
+  : undefined;
+---
+
+<section class="relative overflow-hidden border-b border-border/70 pb-16 pt-14 sm:pb-24 sm:pt-24">
+  <div
+    data-hero-arc
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 flex justify-center overflow-hidden"
+  >
+    <svg
+      viewBox="0 0 1200 420"
+      fill="none"
+      class="h-[260px] w-[960px] max-w-none opacity-85 sm:h-[360px] sm:w-[1200px]"
+    >
+      <defs>
+        <linearGradient id="keraOrbitArc" x1="150" y1="360" x2="1050" y2="360" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E2B778" stop-opacity="0" />
+          <stop offset="35%" stop-color="#E2B778" stop-opacity="0.35" />
+          <stop offset="50%" stop-color="#E2B778" stop-opacity="0.85" />
+          <stop offset="65%" stop-color="#E2B778" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#E2B778" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M80 390C240 160 440 84 600 84C760 84 960 160 1120 390"
+        stroke="url(#keraOrbitArc)"
+        stroke-width="1.5"
+      />
+      <path
+        d="M170 400C310 210 470 144 600 144C730 144 890 210 1030 400"
+        stroke="#1F222D"
+        stroke-width="1"
+      />
+      <circle cx="600" cy="84" r="3.5" fill="#E2B778" />
+    </svg>
+  </div>
+
+  <div class="relative mx-auto max-w-4xl px-5 text-left sm:px-8 sm:text-center">
+    <p class="mb-4 inline-flex items-center gap-2 text-sm font-medium text-accent">
+      <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+      <span>{t.hero.eyebrow}</span>
+    </p>
+
+    <h1 class="font-display text-[36px] leading-[1.12] tracking-[-0.02em] text-text sm:text-[56px]">
+      {t.hero.title}
+    </h1>
+
+    <p class="mt-6 max-w-2xl text-base leading-[1.6] text-text-soft sm:mx-auto sm:text-lg">
+      {t.hero.subtitle}
+    </p>
+
+    <div class="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:justify-center">
+      <a
+        href="#contact"
+        class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-text px-7 text-base font-medium text-bg transition-opacity hover:opacity-90 sm:h-12"
+      >
+        {t.hero.primaryCta}
+      </a>
+
+      {
+        showWhatsappSecondary && whatsappHref ? (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-7 text-base font-medium text-text transition-colors hover:border-text-muted sm:h-12"
+          >
+            <span>{t.hero.secondaryWhatsappCta}</span>
+          </a>
+        ) : (
+          <a
+            href="#services"
+            class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full border border-border-strong bg-surface px-7 text-base font-medium text-text transition-colors hover:border-text-muted sm:h-12"
+          >
+            {t.hero.secondaryCta}
+          </a>
+        )
+      }
+    </div>
+
+    <p class="mt-6 text-sm text-text-muted">
+      {t.hero.trustNote}
+    </p>
+  </div>
+</section>

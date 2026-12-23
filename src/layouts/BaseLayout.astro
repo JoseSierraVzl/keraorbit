@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../types/i18n';
+import { getAlternatePath } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  jsonLd?: Record<string, unknown>[];
+  includeTurnstile?: boolean;
+}
+
+const {
+  title,
+  description,
+  locale,
+  jsonLd = [],
+  includeTurnstile = false,
+} = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonicalUrl = new URL(pathname, Astro.site ?? 'https://keraorbit.com').toString();
+const enUrl = new URL(
+  getAlternatePath(pathname, 'en'),
+  Astro.site ?? 'https://keraorbit.com',
+).toString();
+const esUrl = new URL(
+  getAlternatePath(pathname, 'es'),
+  Astro.site ?? 'https://keraorbit.com',
+).toString();
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="KeraOrbit" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#06060A" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+    />
+
+    {
+      jsonLd.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+
+    {
+      includeTurnstile && (
+        <script
+          is:inline
+          src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+          async
+          defer
+        />
+      )
+    }
+  </head>
+  <body class="min-h-screen bg-bg text-text antialiased selection:bg-accent/20 selection:text-text">
+    <slot />
+  </body>
+</html>

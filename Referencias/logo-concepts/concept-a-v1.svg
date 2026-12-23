@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept A: Eclipse Kera — Bold orbital disc cleanly sliced by a diagonal negative-space lightning bolt -->
+  <!-- Upper-left orbital half (clipped along sharp bolt path) -->
+  <path fill="#000000" d="M 150 34.5 A 96 96 0 0 0 43.2 173.4 L 112 108 L 112 138 L 150 34.5 Z"/>
+  <!-- Lower-right orbital half (offset symmetrically to carve the negative-space lightning bolt) -->
+  <path fill="#000000" d="M 106 221.5 A 96 96 0 0 0 212.8 82.6 L 144 148 L 144 118 L 106 221.5 Z"/>
+</svg>

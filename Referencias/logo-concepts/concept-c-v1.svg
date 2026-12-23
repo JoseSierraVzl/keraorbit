@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept C: Órbita Cortada — Bold geometric orbital ring with diagonal bolt cut and orbital node -->
+  <path fill="#000000" fill-rule="evenodd" d="
+    M 128 32
+    A 96 96 0 0 0 42.5 171.5
+    L 74.2 155.4
+    A 60 60 0 0 1 128 68
+    L 114 118
+    L 148 118
+    L 164 60
+    A 96 96 0 0 0 128 32 Z
+  "/>
+  <path fill="#000000" fill-rule="evenodd" d="
+    M 128 224
+    A 96 96 0 0 0 213.5 84.5
+    L 181.8 100.6
+    A 60 60 0 0 1 128 188
+    L 142 138
+    L 108 138
+    L 92 196
+    A 96 96 0 0 0 128 224 Z
+  "/>
+  <!-- Orbital node dot -->
+  <circle fill="#000000" cx="188" cy="64" r="15"/>
+</svg>

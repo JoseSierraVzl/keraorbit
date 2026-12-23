@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept B: Monograma K-Orbital — Architectural K with lightning-cut diagonal + orbital satellite dot -->
+  <!-- Vertical stem of K -->
+  <path fill="#000000" d="M 48 40 L 92 40 L 92 216 L 48 216 Z"/>
+  <!-- Upper lightning arm of K -->
+  <path fill="#000000" d="M 108 124 L 184 40 L 222 40 L 144 128 L 108 128 Z"/>
+  <!-- Lower lightning leg of K (offset forward like a bolt) -->
+  <path fill="#000000" d="M 122 140 L 166 140 L 218 216 L 168 216 L 122 140 Z"/>
+  <!-- Orbital satellite node -->
+  <circle fill="#000000" cx="196" cy="116" r="18"/>
+</svg>

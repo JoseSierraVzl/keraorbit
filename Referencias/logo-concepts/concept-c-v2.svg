@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>KeraOrbit — Concept C: Chispa Orbital</title>
+  <!-- Open 270-degree bold orbital arc (outer r=96, inner r=68, thickness=28) -->
+  <path fill="#000000" d="M 195.88 60.12 A 96 96 0 1 0 195.88 195.88 L 176.08 176.08 A 68 68 0 1 1 176.08 79.92 Z"/>
+  <!-- Crisp geometric lightning bolt centered inside the open orbit -->
+  <path fill="#000000" d="M 148 76 L 96 136 L 128 136 L 108 180 L 160 120 L 128 120 Z"/>
+  <!-- Orbital satellite node closing the open arc -->
+  <circle fill="#000000" cx="204" cy="128" r="16"/>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "keraorbit",
+  "compatibility_date": "2026-01-01",
+  "routes": [
+    {
+      "pattern": "keraorbit.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.keraorbit.com",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "TURNSTILE_ALLOWED_HOSTNAMES": "keraorbit.com,www.keraorbit.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "keraorbit-db",
+      "database_id": "6a5ec8f4-acf1-4842-add3-35e0285f7f0e",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

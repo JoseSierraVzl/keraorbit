@@ -1,0 +1,7 @@
+<svg fill="#000000" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>KeraOrbit</title>
+  
+  <!-- Upper-left orbital hemisphere carved by a sharp 60°/0° negative-space lightning bolt -->
+  <path fill="#000000" d="M 176 44.86 A 96 96 0 0 0 44.86 176 L 116 116 L 146 116 L 176 44.86 Z"/>
+  <!-- Lower-right orbital hemisphere (180° rotational symmetry) -->
+  <path fill="#000000" d="M 80 211.14 A 96 96 0 0 0 211.14 80 L 140 140 L 110 140 L 80 211.14 Z"/>
+</svg>
