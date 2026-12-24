@@ -13,7 +13,7 @@ interface Props {
 const { locale, type } = Astro.props;
 const t = getDictionary(locale);
 const doc = t.legal[type];
-const homeHref = locale === 'es' ? '/es' : '/';
+const homeHref = locale === 'es' ? '/es/' : '/';
 ---
 
 <BaseLayout title={doc.metaTitle} description={doc.metaDescription} locale={locale}>

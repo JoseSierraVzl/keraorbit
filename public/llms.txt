@@ -1,0 +1,33 @@
+# KeraOrbit
+
+> Web, SEO, and practical business automation for growing businesses across the US, Europe, and Latin America.
+
+KeraOrbit builds fast, conversion-focused websites, fixes local Google visibility, and automates repetitive lead handling so businesses stop losing prospects to competitors.
+
+## Core Services
+
+- **Conversion-focused websites**: Fast mobile-first pages with clear structure and direct contact paths.
+- **Local Google SEO**: Technical structure, titles, metadata, and service-page optimization for local search visibility.
+- **Practical workflow automation**: Automated initial lead handling and follow-up systems so inquiries do not cool down.
+
+## Engagement & Languages
+
+- **Entry point**: Free visual diagnosis (response in under 24 hours, no obligation).
+- **Regions served**: United States, Europe, and Latin America.
+- **Languages**: English (`/`), Spanish (`/es/`).
+
+## Canonical Pages
+
+- [Home (English)](https://keraorbit.com/): Main landing page and free visual diagnosis request form.
+- [Inicio (Español)](https://keraorbit.com/es/): Landing principal en español y formulario de diagnóstico visual gratuito.
+- [Privacy Policy](https://keraorbit.com/privacy/): Privacy policy (English).
+- [Política de Privacidad](https://keraorbit.com/es/privacidad/): Política de privacidad (Español).
+- [Terms of Use](https://keraorbit.com/terms/): Terms of use (English).
+- [Términos de Uso](https://keraorbit.com/es/terminos/): Términos de uso (Español).
+- [XML Sitemap](https://keraorbit.com/sitemap.xml): Canonical URL index with bilingual `hreflang` annotations.
+
+## Contact
+
+- Sales & visual diagnosis: `hola@keraorbit.com`
+- WhatsApp: `+584129117802`
+- Legal & privacy inquiries: `contact@keraorbit.com`

@@ -12,14 +12,15 @@ export function getAlternatePath(pathname: string, targetLocale: Locale): string
   const normalized = pathname.replace(/\/+$/, '') || '/';
 
   if (targetLocale === 'es') {
-    if (normalized === '/privacy') return '/es/privacidad';
-    if (normalized === '/terms') return '/es/terminos';
-    if (normalized.startsWith('/es')) return normalized;
-    return '/es';
+    if (normalized === '/privacy') return '/es/privacidad/';
+    if (normalized === '/terms') return '/es/terminos/';
+    if (normalized.startsWith('/es')) return `${normalized}/`;
+    return '/es/';
   }
 
-  if (normalized === '/es/privacidad') return '/privacy';
-  if (normalized === '/es/terminos') return '/terms';
+  if (normalized === '/es/privacidad') return '/privacy/';
+  if (normalized === '/es/terminos') return '/terms/';
   if (normalized === '/es') return '/';
-  return normalized.replace(/^\/es/, '') || '/';
+  const rest = normalized.replace(/^\/es/, '') || '/';
+  return rest === '/' ? '/' : `${rest}/`;
 }

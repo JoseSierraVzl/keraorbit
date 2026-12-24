@@ -46,11 +46,12 @@ describe('i18n dictionaries', () => {
   });
 
   it('resolves alternate locale paths accurately', () => {
-    expect(getAlternatePath('/', 'es')).toBe('/es');
+    expect(getAlternatePath('/', 'es')).toBe('/es/');
     expect(getAlternatePath('/es', 'en')).toBe('/');
-    expect(getAlternatePath('/privacy', 'es')).toBe('/es/privacidad');
-    expect(getAlternatePath('/es/privacidad', 'en')).toBe('/privacy');
-    expect(getAlternatePath('/terms', 'es')).toBe('/es/terminos');
-    expect(getAlternatePath('/es/terminos', 'en')).toBe('/terms');
+    expect(getAlternatePath('/es/', 'en')).toBe('/');
+    expect(getAlternatePath('/privacy', 'es')).toBe('/es/privacidad/');
+    expect(getAlternatePath('/es/privacidad', 'en')).toBe('/privacy/');
+    expect(getAlternatePath('/terms', 'es')).toBe('/es/terminos/');
+    expect(getAlternatePath('/es/terminos', 'en')).toBe('/terms/');
   });
 });

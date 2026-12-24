@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://keraorbit.com',
+  trailingSlash: 'always',
   adapter: cloudflare({
     imageService: 'passthrough',
   }),

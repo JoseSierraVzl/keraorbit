@@ -22,9 +22,19 @@ const organizationSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'KeraOrbit',
-  url: 'https://keraorbit.com',
+  url: 'https://keraorbit.com/',
   email: 'hola@keraorbit.com',
   logo: 'https://keraorbit.com/icon-512.png',
+  description: t.meta.description,
+  areaServed: ['United States', 'Europe', 'Latin America'],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: 'hola@keraorbit.com',
+      availableLanguage: ['English', 'Spanish'],
+    },
+  ],
 };
 
 const faqSchema: Record<string, unknown> = {

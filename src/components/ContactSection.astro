@@ -6,7 +6,7 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const privacyHref = t.locale === 'es' ? '/es/privacidad' : '/privacy';
+const privacyHref = t.locale === 'es' ? '/es/privacidad/' : '/privacy/';
 const turnstileSiteKey =
   import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
 ---

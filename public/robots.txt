@@ -1,0 +1,19 @@
+# Search engines and AI search discovery
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Model training opt-out (does not block search discovery / citations)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://keraorbit.com/sitemap.xml

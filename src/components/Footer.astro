@@ -9,9 +9,9 @@ interface Props {
 const { t } = Astro.props;
 const targetLocale = t.locale === 'en' ? 'es' : 'en';
 const alternateHref = getAlternatePath(Astro.url.pathname, targetLocale);
-const privacyHref = t.locale === 'es' ? '/es/privacidad' : '/privacy';
-const termsHref = t.locale === 'es' ? '/es/terminos' : '/terms';
-const homeHref = t.locale === 'es' ? '/es' : '/';
+const privacyHref = t.locale === 'es' ? '/es/privacidad/' : '/privacy/';
+const termsHref = t.locale === 'es' ? '/es/terminos/' : '/terms/';
+const homeHref = t.locale === 'es' ? '/es/' : '/';
 ---
 
 <footer class="border-t border-border/80 py-12 sm:py-16">
